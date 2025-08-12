@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><title>STUROX - Payment</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{background:#0f0f0f;color:#eee;font-family:Arial;padding:20px}.card{max-width:900px;margin:20px auto;background:#111;padding:20px;border-radius:8px}.btn{background:#6b2ed6;color:#fff;padding:10px 14px;text-decoration:none;border-radius:6px} img.qr{max-width:260px;border-radius:8px;border:2px solid #222;margin-top:10px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Payment</h2>
+    <p>UPI ID: <strong>8972548589@ibl</strong></p>
+    <p>Scan the QR code below to pay or click one of the app links to open payment apps.</p>
+    <img class="qr" src="assets/payment_qr.jpeg" alt="Payment QR"/>
+
+    <p style="margin-top:12px">
+      <!-- Intent links (may work on mobile) -->
+      <a class="btn" href="upi://pay?pa=8972548589@ibl&pn=STUROX&tn=STUROX%20Payment">Pay via UPI Intent</a>
+      <a class="btn" href="https://pay.google.com">Open Google Pay (web)</a>
+    </p>
+
+    <form id="payForm" method="post" action="send_mail.php" enctype="multipart/form-data">
+      <p>
+        <label>Payment mode:
+          <select name="payment_mode" required>
+            <option value="online_upi">Online (UPI)</option>
+            <option value="cod">Cash on Delivery</option>
+          </select>
+        </label>
+      </p>
+      <p>
+        <label>If you paid online, optionally upload a payment screenshot (jpg/png/pdf):<br/>
+          <input type="file" name="payment_screenshot" accept="image/*,.pdf"/>
+        </label>
+      </p>
+
+      <p>
+        <label>Would you like to share the screenshot by email? (optional)
+        <select name="share_screenshot">
+          <option value="yes">Yes</option>
+          <option value="no" selected>No</option>
+        </select>
+        </label>
+      </p>
+
+      <input type="hidden" name="upi_id" value="8972548589@ibl" />
+      <input type="hidden" name="stage" value="payment" />
+      <p>
+        <button class="btn" type="submit">Submit Order & Notify</button>
+        <a class="btn" href="order.html">Back</a>
+      </p>
+    </form>
+
+    <p style="margin-top:14px;color:#bbb">You may also pay via PhonePe / Paytm by scanning the QR code.</p>
+
+  </div>
+</body>
+</html>

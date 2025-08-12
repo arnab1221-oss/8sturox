@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><title>STUROX - Delivery Details</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{background:#0f0f0f;color:#eee;font-family:Arial;padding:20px}.card{max-width:800px;margin:20px auto;background:#111;padding:20px;border-radius:8px}.btn{background:#6b2ed6;color:#fff;padding:10px 14px;text-decoration:none;border-radius:6px}</style>
+</head>
+<body>
+ <div class="card">
+   <h2>Delivery Information</h2>
+   <form id="deliveryForm" method="post" action="order.html">
+     <label>Full name:<br/><input required name="del_fullname" id="del_fullname" style="width:100%;padding:8px"/></label><br/><br/>
+     <label>Phone number:<br/><input required name="del_phone" id="del_phone" style="width:100%;padding:8px"/></label><br/><br/>
+     <label>Full address:<br/><textarea required name="del_address" id="del_address" style="width:100%;padding:8px"></textarea></label><br/><br/>
+     <label>Pin code:<br/><input required name="del_pincode" id="del_pincode" style="width:100%;padding:8px"/></label><br/><br/>
+     <button class="btn" type="submit">Save & Continue to Order</button>
+   </form>
+   <p style="margin-top:12px;color:#bbb"><a class="btn" href="index.html">Back</a></p>
+ </div>
+</body>
+</html>
